@@ -58,6 +58,9 @@ namespace library_management_api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("AvailableCopies")
+                        .HasColumnType("integer");
+
                     b.Property<string>("ISBN")
                         .IsRequired()
                         .HasColumnType("text");
@@ -65,9 +68,6 @@ namespace library_management_api.Migrations
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("text");
-
-                    b.Property<int>("availableCopies")
-                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
