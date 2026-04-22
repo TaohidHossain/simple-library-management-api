@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using LibraryManagementApi.Models;
+using LibraryManagementApi.Interceptors;
 
 namespace LibraryManagementApi.Data;
 
@@ -49,5 +50,10 @@ public class AppDbContext: DbContext
         {
             entity.HasKey(a => a.Id);
         });
+    }
+
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        optionsBuilder.AddInterceptors(new AuditInterceptor());
     }
 }
